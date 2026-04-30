@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>El Rincón del Barrio – Gestión de Productos</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ===== ENCABEZADO ===== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo-wrap">
+        <img
+          src="img/logo.svg"
+          alt="Logo El Rincón del Barrio"
+          title="El Rincón del Barrio – Comercio Multirubro"
+          class="logo-img"
+          onerror="this.style.display='none'"
+        />
+        <div class="logo-text">
+          <span class="logo-name">El Rincón del Barrio</span>
+          <span class="logo-tagline">Kiosco ·Librería ·Regalería</span>
+        </div>
+      </div>
+      <nav class="main-nav">
+        <a href="index.html" class="nav-link">Inicio</a>
+        <a href="gestion.html" class="nav-link active">Gestión</a>
+        <a href="ventas.html" class="nav-link">Ventas</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== TÍTULO DE SECCIÓN ===== -->
+  <section class="page-hero">
+    <h1 class="page-hero-title"> Gestión de Productos</h1>
+    <p class="page-hero-sub">Agregá, editá o eliminá productos del inventario.</p>
+  </section>
+
+  <!-- ===== FORMULARIO AGREGAR / EDITAR PRODUCTO ===== -->
+  <section class="form-section">
+    <div class="form-card">
+      <h2 class="form-title">Agregar / Editar Producto</h2>
+
+      <!-- Formulario con campos solicitados: Nombre, Rubro, Precio, Stock -->
+      <!-- No requiere funcionalidad JS – botón Guardar simulado -->
+      <div class="form-grid">
+
+        <div class="form-group form-full">
+          <label for="nombre" class="form-label">Nombre del Producto</label>
+          <input
+            type="text"
+            id="nombre"
+            name="nombre"
+            class="form-input"
+            placeholder="Ej: Alfajor Doble"
+            title="Ingresá el nombre completo del producto"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="rubro" class="form-label">Rubro</label>
+          <select id="rubro" name="rubro" class="form-input form-select">
+            <option value="">-- Seleccioná un rubro --</option>
+            <option value="kiosco">Kiosco</option>
+            <option value="libreria">Librería</option>
+            <option value="regaleria">Regalería</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="precio" class="form-label">Precio ($)</label>
+          <input
+            type="number"
+            id="precio"
+            name="precio"
+            class="form-input"
+            placeholder="Ej: 850"
+            min="0"
+            step="0.01"
+            title="Ingresá el precio en pesos argentinos"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="stock" class="form-label">Stock (unidades)</label>
+          <input
+            type="number"
+            id="stock"
+            name="stock"
+            class="form-input"
+            placeholder="Ej: 24"
+            min="0"
+            title="Ingresá la cantidad disponible en stock"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="codigo" class="form-label">Código Interno</label>
+          <input
+            type="text"
+            id="codigo"
+            name="codigo"
+            class="form-input"
+            placeholder="Ej: KIO-001"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="proveedor" class="form-label">Proveedor</label>
+          <input
+            type="text"
+            id="proveedor"
+            name="proveedor"
+            class="form-input"
+            placeholder="Ej: Distribuidora Norte"
+          />
+        </div>
+
+        <div class="form-group form-full">
+          <label for="descripcion" class="form-label">Descripción</label>
+          <textarea
+            id="descripcion"
+            name="descripcion"
+            class="form-input form-textarea"
+            placeholder="Descripción breve del producto..."
+            rows="3"
+          ></textarea>
+        </div>
+
+        <!-- Botones de acción simulados -->
+        <div class="form-group form-full form-buttons">
+          <button type="button" class="btn btn-guardar">Guardar Producto</button>
+          <button type="button" class="btn btn-limpiar">Limpiar Formulario</button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TABLA DE INVENTARIO ACTUAL ===== -->
+  <section class="productos-section">
+    <h2 class="section-title">Inventario Actual</h2>
+
+    <!-- Barra de búsqueda simulada -->
+    <div class="buscador-wrap">
+      <input type="text" class="buscador" placeholder=" Buscar producto por nombre o rubro..." />
+      <select class="filtro-select">
+        <option value="">Todos los rubros</option>
+        <option>Kiosco</option>
+        <option>Librería</option>
+        <option>Regalería</option>
+      </select>
+    </div>
+
+    <div class="tabla-wrap">
+      <table class="tabla-productos tabla-gestion">
+        <thead>
+          <tr>
+            <th>Código</th>
+            <th>Nombre</th>
+            <th>Rubro</th>
+            <th>Precio</th>
+            <th>Stock</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="codigo-cell">KIO-001</td>
+            <td>Alfajor Doble</td>
+            <td><span class="tag-kiosco">Kiosco</span></td>
+            <td>$850</td>
+            <td>48</td>
+            <td><span class="estado-ok">Normal</span></td>
+            <td class="acciones-cell">
+              <button class="btn-mini btn-editar"></button>
+              <button class="btn-mini btn-eliminar"></button>
+            </td>
+          </tr>
+          <tr class="fila-par">
+            <td class="codigo-cell">KIO-002</td>
+            <td>Gaseosa 500ml</td>
+            <td><span class="tag-kiosco">Kiosco</span></td>
+            <td>$1.200</td>
+            <td>36</td>
+            <td><span class="estado-ok">Normal</span></td>
+            <td class="acciones-cell">
+              <button class="btn-mini btn-editar"></button>
+              <button class="btn-mini btn-eliminar"></button>
+            </td>
+          </tr>
+          <tr>
+            <td class="codigo-cell">KIO-003</td>
+            <td>Chicles Menta x20</td>
+            <td><span class="tag-kiosco">Kiosco</span></td>
+            <td>$450</td>
+            <td>8</td>
+            <td><span class="estado-low">Bajo</span></td>
+            <td class="acciones-cell">
+              <button class="btn-mini btn-editar"></button>
+              <button class="btn-mini btn-eliminar"></button>
+            </td>
+          </tr>
+          <tr class="fila-par">
+            <td class="codigo-cell">LIB-001</td>
+            <td>Cuaderno A4 x48h</td>
+            <td><span class="tag-libreria">Librería</span></td>
+            <td>$1.800</td>
+            <td>30</td>
+            <td><span class="estado-ok">Normal</span></td>
+            <td class="acciones-cell">
+              <button class="btn-mini btn-editar"></button>
+              <button class="btn-mini btn-eliminar"></button>
+            </td>
+          </tr>
+          <tr>
+            <td class="codigo-cell">LIB-002</td>
+            <td>Marcadores x12</td>
+            <td><span class="tag-libreria">Librería</span></td>
+            <td>$2.500</td>
+            <td>5</td>
+            <td><span class="estado-low">Bajo</span></td>
+            <td class="acciones-cell">
+              <button class="btn-mini btn-editar"></button>
+              <button class="btn-mini btn-eliminar"></button>
+            </td>
+          </tr>
+          <tr class="fila-par">
+            <td class="codigo-cell">REG-001</td>
+            <td>Taza Personalizada</td>
+            <td><span class="tag-regaleria">Regalería</span></td>
+            <td>$3.500</td>
+            <td>18</td>
+            <td><span class="estado-ok">Normal</span></td>
+            <td class="acciones-cell">
+              <button class="btn-mini btn-editar"></button>
+              <button class="btn-mini btn-eliminar"></button>
+            </td>
+          </tr>
+          <tr>
+            <td class="codigo-cell">REG-002</td>
+            <td>Vela Aromática</td>
+            <td><span class="tag-regaleria">Regalería</span></td>
+            <td>$4.100</td>
+            <td>3</td>
+            <td><span class="estado-critico">Crítico</span></td>
+            <td class="acciones-cell">
+              <button class="btn-mini btn-editar"></button>
+              <button class="btn-mini btn-eliminar"></button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ===== PIE DE PÁGINA ===== -->
+  <footer class="site-footer">
+    <p>© 2025 El Rincón del Barrio &mdash; Sistema de Gestión de Stock</p>
+    <p class="footer-sub">Trabajo Práctico N°3 – Laboratorio de Programación 6°G</p>
+  </footer>
+
+</body>
+</html>

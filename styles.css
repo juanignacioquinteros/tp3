@@ -1,0 +1,931 @@
+/* ================================================================
+   styles.css — El Rincón del Barrio — Sistema de Gestión de Stock
+   Trabajo Práctico N°3 — Laboratorio de Programación 6°G
+   ================================================================ */
+
+/* ----------------------------------------------------------------
+   VARIABLES GLOBALES DE COLOR Y TIPOGRAFÍA
+   Definimos colores en hexadecimal, RGB y HSL según lo solicitado
+   ---------------------------------------------------------------- */
+:root {
+  /* Colores principales en hexadecimal */
+  --color-primario: #d97706;        /* Naranja dorado — color de marca */
+  --color-secundario: #1c1917;      /* Marrón casi negro para textos */
+  --color-fondo: #fffbf5;           /* Blanco crema para el fondo general */
+  --color-header: #1c1917;          /* Mismo oscuro para el encabezado */
+
+  /* Color de acento en formato RGB */
+  --color-acento: rgb(217, 119, 6);
+
+  /* Colores de rubros en formato HSL */
+  --color-kiosco: hsl(30, 100%, 45%);       /* Naranja vibrante */
+  --color-libreria: hsl(150, 50%, 38%);     /* Verde librería */
+  --color-regaleria: hsl(340, 70%, 52%);    /* Rosa regalería */
+
+  /* Colores de estado */
+  --color-ok: #16a34a;             /* Verde — stock normal */
+  --color-low: #d97706;            /* Naranja — stock bajo */
+  --color-critico: #dc2626;        /* Rojo — stock crítico */
+
+  /* Colores de fondo para filas alternas */
+  --color-fila-par: #fef3c7;
+
+  /* Tipografías */
+  --fuente-titulo: 'Playfair Display', Georgia, serif;
+  --fuente-cuerpo: 'Nunito', 'Segoe UI', sans-serif;
+
+  /* Espaciados */
+  --radio: 12px;
+  --sombra: 0 4px 16px rgba(0, 0, 0, 0.10);
+}
+
+/* ----------------------------------------------------------------
+   RESET Y BASE
+   Normalizamos márgenes y padding para consistencia entre navegadores
+   ---------------------------------------------------------------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--fuente-cuerpo);
+  background-color: var(--color-fondo);
+  color: var(--color-secundario);
+  line-height: 1.7;
+  min-height: 100vh;
+}
+
+/* ----------------------------------------------------------------
+   ENCABEZADO — HEADER
+   Usamos Flexbox para distribuir logo y navegación horizontalmente
+   ---------------------------------------------------------------- */
+.site-header {
+  background-color: var(--color-header);
+  color: #fff;
+  padding: 0 2rem;
+  position: sticky;   /* El header se queda fijo al hacer scroll */
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.4);
+}
+
+/* Flexbox: distribución horizontal con espacio entre logo y nav */
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1200px;
+  margin: 0 auto;
+  height: 70px;
+}
+
+/* Contenedor del logo: flex para alinear imagen y texto */
+.logo-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-img {
+  height: 42px;
+  width: auto;
+  border-radius: 8px;
+}
+
+.logo-text {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Nombre del comercio en tipografía display */
+.logo-name {
+  font-family: var(--fuente-titulo);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: -0.5px;
+}
+
+.logo-tagline {
+  font-size: 0.7rem;
+  color: #d4a76a;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+/* ----------------------------------------------------------------
+   NAVEGACIÓN PRINCIPAL
+   ---------------------------------------------------------------- */
+.main-nav {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.nav-link {
+  color: #e5e7eb;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 0.45rem 1rem;
+  border-radius: var(--radio);
+  transition: background-color 0.2s, color 0.2s;  /* Transición suave para hover */
+}
+
+/* Hover en enlaces de navegación — requisito del TP */
+.nav-link:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+  color: #fff;
+}
+
+/* Estado activo: página actual resaltada con el color de acento */
+.nav-link.active {
+  background-color: var(--color-primario);
+  color: #fff;
+}
+
+/* ----------------------------------------------------------------
+   SECCIÓN HERO — INICIO
+   Grid con dos columnas: contenido y decoración
+   ---------------------------------------------------------------- */
+.hero {
+  background: linear-gradient(135deg, #1c1917 60%, #292524 100%);
+  color: #fff;
+  padding: 5rem 2rem;
+  position: relative;
+  overflow: hidden;
+
+  /* Grid para organizar la sección hero */
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  align-items: center;
+  max-width: 100%;
+}
+
+.hero-content {
+  max-width: 600px;
+  padding-left: calc((100vw - 1200px) / 2);
+  padding-left: clamp(1rem, 5vw, 6rem);
+}
+
+/* Título principal con tipografía serif elegante */
+.hero-title {
+  font-family: var(--fuente-titulo);
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 900;
+  line-height: 1.1;
+  margin-bottom: 1rem;
+  color: #fff;
+}
+
+.hero-sub {
+  font-size: 1.1rem;
+  color: #d4a76a;
+  margin-bottom: 2rem;
+}
+
+/* Badges de rubros con Flexbox */
+.hero-badges {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+/* Estilo base de badge */
+.badge {
+  padding: 0.4rem 1rem;
+  border-radius: 999px;      /* Completamente redondeado */
+  font-weight: 700;
+  font-size: 0.85rem;
+  border: 2px solid transparent;
+}
+
+/* Colores específicos de cada badge de rubro */
+.badge-kiosco    { background: hsl(30, 90%, 20%); color: hsl(30, 100%, 85%); border-color: var(--color-kiosco); }
+.badge-libreria  { background: hsl(150, 50%, 15%); color: hsl(150, 60%, 80%); border-color: var(--color-libreria); }
+.badge-regaleria { background: hsl(340, 70%, 15%); color: hsl(340, 80%, 85%); border-color: var(--color-regaleria); }
+
+/* Elemento decorativo en el hero */
+.hero-deco {
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  background: radial-gradient(circle at center, rgba(217,119,6,0.25), transparent 70%);
+  margin: auto;
+}
+
+/* ----------------------------------------------------------------
+   HERO DE PÁGINAS INTERNAS (gestion y ventas)
+   ---------------------------------------------------------------- */
+.page-hero {
+  background: linear-gradient(to right, #292524, #1c1917);
+  color: #fff;
+  padding: 3rem 2rem;
+  text-align: center;
+}
+
+.page-hero-title {
+  font-family: var(--fuente-titulo);
+  font-size: 2.2rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.page-hero-sub {
+  color: #d4a76a;
+  font-size: 1rem;
+}
+
+/* ----------------------------------------------------------------
+   SECCIÓN DE RUBROS — GRID DE TARJETAS
+   Usamos CSS Grid con tres columnas para organizar las tarjetas
+   ---------------------------------------------------------------- */
+.rubros-section {
+  max-width: 1200px;
+  margin: 4rem auto;
+  padding: 0 2rem;
+}
+
+/* Grid de 3 columnas para las tarjetas de rubros */
+.rubros-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+/* Tarjeta de rubro: borde, padding y sombra */
+.rubro-card {
+  background: #fff;
+  border-radius: var(--radio);
+  padding: 2rem;
+  border: 1px solid #e5e7eb;
+  box-shadow: var(--sombra);
+  transition: transform 0.2s, box-shadow 0.2s;  /* Animación de elevación en hover */
+  text-align: center;
+}
+
+/* Hover en las tarjetas: efecto de elevación */
+.rubro-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+}
+
+.rubro-icon {
+  font-size: 2.5rem;
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1.2rem;
+}
+
+/* ID específico para personalizar cada tarjeta */
+#kiosco    { border-top: 4px solid var(--color-kiosco); }
+#libreria  { border-top: 4px solid var(--color-libreria); }
+#regaleria { border-top: 4px solid var(--color-regaleria); }
+
+.rubro-card h3 {
+  font-family: var(--fuente-titulo);
+  font-size: 1.3rem;
+  margin-bottom: 0.5rem;
+  color: var(--color-secundario);
+}
+
+.rubro-card p {
+  font-size: 0.9rem;
+  color: #6b7280;
+  line-height: 1.6;
+}
+
+/* ----------------------------------------------------------------
+   TÍTULO DE SECCIÓN GENERAL
+   ---------------------------------------------------------------- */
+.section-title {
+  font-family: var(--fuente-titulo);
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--color-secundario);
+  margin-bottom: 1.5rem;
+  position: relative;
+  padding-bottom: 0.75rem;
+}
+
+/* Línea decorativa debajo del título */
+.section-title::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 50px;
+  height: 3px;
+  background: var(--color-primario);
+  border-radius: 2px;
+}
+
+/* ----------------------------------------------------------------
+   SECCIÓN DE TABLAS DE PRODUCTOS
+   ---------------------------------------------------------------- */
+.productos-section {
+  max-width: 1200px;
+  margin: 3rem auto;
+  padding: 0 2rem;
+}
+
+/* Título del rubro encima de cada tabla */
+.tabla-rubro-titulo {
+  font-family: var(--fuente-titulo);
+  font-size: 1.2rem;
+  margin: 2rem 0 0.75rem;
+  color: var(--color-secundario);
+  border-left: 4px solid var(--color-primario);
+  padding-left: 0.75rem;
+}
+
+/* Contenedor con scroll horizontal para tablas en pantallas chicas */
+.tabla-wrap {
+  overflow-x: auto;
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+  margin-bottom: 1rem;
+}
+
+/* ----------------------------------------------------------------
+   ESTILOS PARA TABLAS
+   ---------------------------------------------------------------- */
+.tabla-productos {
+  width: 100%;
+  border-collapse: collapse;   /* Sin espacio entre celdas */
+  background: #fff;
+  font-size: 0.9rem;
+}
+
+/* Encabezado de tabla con fondo oscuro */
+.tabla-productos thead tr {
+  background-color: var(--color-secundario);
+  color: #fff;
+}
+
+/* Celdas de encabezado: padding generoso y texto en mayúsculas */
+.tabla-productos th {
+  padding: 0.85rem 1rem;
+  text-align: left;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 700;
+}
+
+/* Celdas de datos */
+.tabla-productos td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid #f3f4f6;
+  vertical-align: middle;
+}
+
+/* Filas alternas con color de fondo — usando la clase .fila-par */
+.tabla-productos .fila-par {
+  background-color: var(--color-fila-par);
+}
+
+/* Hover en filas para mejor legibilidad */
+.tabla-productos tbody tr:hover {
+  background-color: #fef9ec;
+}
+
+/* Colores de stock según nivel */
+.stock-ok  { color: var(--color-ok); font-weight: 700; }
+.stock-low { color: var(--color-low); font-weight: 700; }
+
+/* ----------------------------------------------------------------
+   TABLA DE GESTIÓN (columnas extras)
+   ---------------------------------------------------------------- */
+.tabla-gestion th, .tabla-gestion td {
+  padding: 0.65rem 0.8rem;
+  font-size: 0.85rem;
+}
+
+/* Código de producto en monospace */
+.codigo-cell {
+  font-family: monospace;
+  font-size: 0.85rem;
+  color: #6b7280;
+}
+
+/* Tags de rubro dentro de tablas */
+.tag-kiosco, .tag-libreria, .tag-regaleria {
+  display: inline-block;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.tag-kiosco    { background: hsl(30, 100%, 90%);  color: hsl(30, 80%, 30%); }
+.tag-libreria  { background: hsl(150, 50%, 88%);  color: hsl(150, 60%, 25%); }
+.tag-regaleria { background: hsl(340, 70%, 90%);  color: hsl(340, 70%, 30%); }
+
+/* Badges de estado de stock */
+.estado-ok      { color: var(--color-ok);      font-weight: 700; }
+.estado-low     { color: var(--color-low);     font-weight: 700; }
+.estado-critico { color: var(--color-critico); font-weight: 700; }
+
+/* Botones de acción mini dentro de tablas */
+.acciones-cell {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.btn-mini {
+  background: none;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  padding: 0.3rem 0.5rem;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: background-color 0.15s;
+}
+
+.btn-mini:hover       { background-color: #f3f4f6; }
+.btn-editar:hover     { border-color: var(--color-ok); }
+.btn-eliminar:hover   { border-color: var(--color-critico); }
+
+/* ----------------------------------------------------------------
+   FORMULARIO DE GESTIÓN
+   ---------------------------------------------------------------- */
+.form-section {
+  max-width: 1200px;
+  margin: 3rem auto;
+  padding: 0 2rem;
+}
+
+.form-card {
+  background: #fff;
+  border-radius: var(--radio);
+  padding: 2.5rem;
+  box-shadow: var(--sombra);
+  border: 1px solid #e5e7eb;
+}
+
+.form-title {
+  font-family: var(--fuente-titulo);
+  font-size: 1.4rem;
+  margin-bottom: 2rem;
+  color: var(--color-secundario);
+  border-bottom: 2px solid #f3f4f6;
+  padding-bottom: 1rem;
+}
+
+/* Grid de dos columnas para el formulario */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+}
+
+/* Ocupa todo el ancho en grid de 2 columnas */
+.form-full {
+  grid-column: 1 / -1;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+/* Etiquetas de formulario */
+.form-label {
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: #374151;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+/* Estilos para inputs, selects y textareas */
+.form-input {
+  padding: 0.7rem 1rem;
+  border: 2px solid #e5e7eb;
+  border-radius: 8px;
+  font-family: var(--fuente-cuerpo);
+  font-size: 0.9rem;
+  color: var(--color-secundario);
+  background: #fafafa;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  outline: none;
+}
+
+/* Foco en inputs: resaltamos con el color de acento */
+.form-input:focus {
+  border-color: var(--color-primario);
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.15);
+}
+
+.form-select {
+  cursor: pointer;
+}
+
+.form-textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+/* Contenedor de botones del formulario */
+.form-buttons {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  margin-top: 0.5rem;
+}
+
+/* ----------------------------------------------------------------
+   BOTONES PRINCIPALES
+   Estilo con hover dinámico — requisito del TP
+   ---------------------------------------------------------------- */
+.btn {
+  display: inline-block;
+  padding: 0.75rem 1.75rem;
+  border-radius: 8px;
+  font-family: var(--fuente-cuerpo);
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  border: none;
+  transition: transform 0.15s, box-shadow 0.15s, background-color 0.2s;
+  text-decoration: none;
+  text-align: center;
+}
+
+/* Hover general para todos los botones: micro-animación de elevación */
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+}
+
+/* Botón guardar: fondo con el color de acento */
+.btn-guardar {
+  background-color: var(--color-primario);
+  color: #fff;
+}
+
+.btn-guardar:hover {
+  background-color: #b45309;
+}
+
+/* Botón limpiar: contorno sin relleno */
+.btn-limpiar {
+  background: transparent;
+  color: #6b7280;
+  border: 2px solid #e5e7eb;
+}
+
+.btn-limpiar:hover {
+  background: #f9fafb;
+  border-color: #d1d5db;
+}
+
+/* Botón de cobrar (ventas) */
+.btn-cobrar {
+  background-color: var(--color-ok);
+  color: #fff;
+  width: 100%;
+  margin-top: 0.75rem;
+}
+
+.btn-cobrar:hover {
+  background-color: #15803d;
+}
+
+/* ----------------------------------------------------------------
+   BUSCADOR Y FILTROS
+   Flexbox horizontal para alinear controles de filtro
+   ---------------------------------------------------------------- */
+.buscador-wrap {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.buscador {
+  flex: 1;
+  min-width: 220px;
+  padding: 0.65rem 1rem;
+  border: 2px solid #e5e7eb;
+  border-radius: 8px;
+  font-family: var(--fuente-cuerpo);
+  font-size: 0.9rem;
+  outline: none;
+  background: #fff;
+  transition: border-color 0.2s;
+}
+
+.buscador:focus { border-color: var(--color-primario); }
+
+.filtro-select {
+  padding: 0.65rem 1rem;
+  border: 2px solid #e5e7eb;
+  border-radius: 8px;
+  font-family: var(--fuente-cuerpo);
+  font-size: 0.9rem;
+  outline: none;
+  background: #fff;
+  cursor: pointer;
+}
+
+.filtro-fecha {
+  width: 170px;
+}
+
+/* ----------------------------------------------------------------
+   ACCESOS RÁPIDOS — FLEXBOX
+   ---------------------------------------------------------------- */
+.accesos-section {
+  max-width: 1200px;
+  margin: 3rem auto;
+  padding: 0 2rem;
+}
+
+/* Flexbox para centrar los botones de acceso */
+.accesos-flex {
+  display: flex;
+  gap: 1.5rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 1.5rem;
+}
+
+/* Botones de acceso grandes con estilo de tarjeta */
+.btn-acceso {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1.1rem 2.5rem;
+  border-radius: var(--radio);
+  font-weight: 700;
+  font-size: 1rem;
+  text-decoration: none;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: var(--sombra);
+}
+
+/* Hover: elevación y sombra más pronunciada */
+.btn-acceso:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.15);
+}
+
+.btn-gestion {
+  background-color: var(--color-secundario);
+  color: #fff;
+}
+
+.btn-ventas {
+  background-color: var(--color-primario);
+  color: #fff;
+}
+
+/* ----------------------------------------------------------------
+   RESUMEN DE VENTAS — FLEXBOX
+   ---------------------------------------------------------------- */
+.resumen-section {
+  max-width: 1200px;
+  margin: 3rem auto;
+  padding: 0 2rem;
+}
+
+/* Flex para distribuir las 4 tarjetas de resumen */
+.resumen-flex {
+  display: flex;
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.resumen-card {
+  flex: 1;
+  min-width: 180px;
+  background: #fff;
+  border-radius: var(--radio);
+  padding: 1.5rem;
+  box-shadow: var(--sombra);
+  border: 1px solid #e5e7eb;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  transition: transform 0.2s;
+}
+
+.resumen-card:hover {
+  transform: translateY(-4px);
+}
+
+/* IDs para colorear el borde superior de cada tarjeta */
+#card-total          { border-top: 4px solid var(--color-primario); }
+#card-transacciones  { border-top: 4px solid hsl(210, 70%, 50%); }
+#card-promedio       { border-top: 4px solid var(--color-libreria); }
+#card-pendiente      { border-top: 4px solid var(--color-critico); }
+
+.resumen-icono {
+  font-size: 2rem;
+  margin-bottom: 0.25rem;
+}
+
+.resumen-valor {
+  font-family: var(--fuente-titulo);
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--color-secundario);
+}
+
+.resumen-label {
+  font-size: 0.78rem;
+  color: #6b7280;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+/* ----------------------------------------------------------------
+   TABLA DE VENTAS
+   ---------------------------------------------------------------- */
+.tabla-ventas .total-cell {
+  font-weight: 700;
+  color: var(--color-secundario);
+}
+
+/* Tags de métodos de pago */
+.pago-efectivo, .pago-transferencia, .pago-cuenta {
+  display: inline-block;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.pago-efectivo      { background: #d1fae5; color: #065f46; }
+.pago-transferencia { background: #dbeafe; color: #1e3a8a; }
+.pago-cuenta        { background: #fef3c7; color: #92400e; }
+
+/* ----------------------------------------------------------------
+   SECCIÓN DE PAGOS A CUENTA
+   ---------------------------------------------------------------- */
+.pagos-section {
+  max-width: 1200px;
+  margin: 3rem auto;
+  padding: 0 2rem;
+}
+
+.pagos-desc {
+  color: #6b7280;
+  margin-bottom: 1.5rem;
+  font-size: 0.95rem;
+}
+
+/* Grid de tarjetas de clientes con deuda */
+.pagos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+/* Tarjeta de pago a cuenta */
+.pago-card {
+  background: #fff;
+  border-radius: var(--radio);
+  padding: 1.75rem;
+  box-shadow: var(--sombra);
+  border: 1px solid #e5e7eb;
+  border-top: 4px solid var(--color-critico);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* Encabezado de cliente: flexbox con avatar y nombre */
+.pago-cliente {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.pago-avatar {
+  font-size: 2rem;
+  background: #f3f4f6;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pago-cliente strong {
+  display: block;
+  font-size: 0.95rem;
+}
+
+.pago-cliente small {
+  color: #9ca3af;
+  font-size: 0.8rem;
+}
+
+/* Lista de movimientos del cliente */
+.pago-detalle {
+  list-style: none;
+  font-size: 0.85rem;
+  color: #374151;
+  border: 1px solid #f3f4f6;
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  background: #fafafa;
+}
+
+.pago-detalle li {
+  padding: 0.3rem 0;
+  border-bottom: 1px dashed #e5e7eb;
+}
+
+.pago-detalle li:last-child {
+  border-bottom: none;
+}
+
+/* Total del saldo: Flex para alinear etiqueta y monto */
+.pago-total-wrap {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.85rem;
+  color: #6b7280;
+}
+
+.pago-total {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--color-critico);
+  font-family: var(--fuente-titulo);
+}
+
+/* ----------------------------------------------------------------
+   PIE DE PÁGINA
+   ---------------------------------------------------------------- */
+.site-footer {
+  background-color: var(--color-secundario);
+  color: #9ca3af;
+  text-align: center;
+  padding: 2rem;
+  margin-top: 5rem;
+  font-size: 0.875rem;
+}
+
+.footer-sub {
+  margin-top: 0.3rem;
+  font-size: 0.8rem;
+  color: #6b7280;
+}
+
+/* ----------------------------------------------------------------
+   RESPONSIVO — BREAKPOINT PARA PANTALLAS MEDIANAS
+   ---------------------------------------------------------------- */
+@media (max-width: 768px) {
+  /* El hero pasa a una sola columna */
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 3rem 1.5rem;
+  }
+
+  .hero-deco { display: none; }
+
+  /* Rubros en una sola columna en mobile */
+  .rubros-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Formulario en una sola columna */
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Navegación más compacta */
+  .header-inner {
+    flex-direction: column;
+    height: auto;
+    padding: 0.75rem 0;
+    gap: 0.5rem;
+  }
+
+  /* Resumen en columnas de 2 en mobile */
+  .resumen-flex {
+    grid-template-columns: 1fr 1fr;
+  }
+}
