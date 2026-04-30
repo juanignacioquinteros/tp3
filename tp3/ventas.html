@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>El Rincón del Barrio – Registro deVentas</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ===== ENCABEZADO ===== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo-wrap">
+        <img
+          src="img/logo.svg"
+          alt="Logo El Rincón del Barrio"
+          title="El Rincón del Barrio – Comercio Multirubro"
+          class="logo-img"
+          onerror="this.style.display='none'"
+        />
+        <div class="logo-text">
+          <span class="logo-name">El Rincón del Barrio</span>
+          <span class="logo-tagline">Kiosco · Librería · Regalería</span>
+        </div>
+      </div>
+      <nav class="main-nav">
+        <a href="index.html" class="nav-link">Inicio</a>
+        <a href="gestion.html" class="nav-link">Gestión</a>
+        <a href="ventas.html" class="nav-link active">Ventas</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== HERO PÁGINA ===== -->
+  <section class="page-hero">
+    <h1 class="page-hero-title"> Registro deVentas</h1>
+    <p class="page-hero-sub">Historial de transacciones y pagos a cuenta del comercio.</p>
+  </section>
+
+  <!-- ===== RESUMEN DE VENTAS ===== -->
+  <!-- Tarjetas de resumen usando Flexbox -->
+  <section class="resumen-section">
+    <h2 class="section-title">Resumen del Período</h2>
+    <div class="resumen-flex">
+
+      <div class="resumen-card" id="card-total">
+        <span class="resumen-icono"></span>
+        <span class="resumen-valor">$87.350</span>
+        <span class="resumen-label">Total vendido (mes)</span>
+      </div>
+
+      <div class="resumen-card" id="card-transacciones">
+        <span class="resumen-icono"></span>
+        <span class="resumen-valor">34</span>
+        <span class="resumen-label">Transacciones</span>
+      </div>
+
+      <div class="resumen-card" id="card-promedio">
+        <span class="resumen-icono"></span>
+        <span class="resumen-valor">$2.569</span>
+        <span class="resumen-label">Ticket promedio</span>
+      </div>
+
+      <div class="resumen-card" id="card-pendiente">
+        <span class="resumen-icono">⏳</span>
+        <span class="resumen-valor">$12.800</span>
+        <span class="resumen-label">Pendiente a cuenta</span>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== TABLA DE TRANSACCIONES ===== -->
+  <!-- Tabla con columnas: Fecha, Producto, Cantidad, Total -->
+  <section class="productos-section">
+    <h2 class="section-title">Historial de Transacciones</h2>
+
+    <!-- Filtros de fecha -->
+    <div class="buscador-wrap">
+      <input type="date" class="form-input filtro-fecha" value="2025-06-01" title="Fecha desde" />
+      <input type="date" class="form-input filtro-fecha" value="2025-06-30" title="Fecha hasta" />
+      <select class="filtro-select">
+        <option>Todos los rubros</option>
+        <option> Kiosco</option>
+        <option> Librería</option>
+        <option> Regalería</option>
+      </select>
+    </div>
+
+    <div class="tabla-wrap">
+      <table class="tabla-productos tabla-ventas">
+        <thead>
+          <tr>
+            <th>N° Venta</th>
+            <th>Fecha</th>
+            <th>Producto</th>
+            <th>Rubro</th>
+            <th>Cantidad</th>
+            <th>Precio Unit.</th>
+            <th>Total</th>
+            <th>Método de Pago</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="codigo-cell">#0034</td>
+            <td>30/06/2025</td>
+            <td>Alfajor Doble</td>
+            <td><span class="tag-kiosco">Kiosco</span></td>
+            <td>6</td>
+            <td>$850</td>
+            <td class="total-cell">$5.100</td>
+            <td><span class="pago-efectivo">Efectivo</span></td>
+          </tr>
+          <tr class="fila-par">
+            <td class="codigo-cell">#0033</td>
+            <td>29/06/2025</td>
+            <td>Cuaderno A4 x48h</td>
+            <td><span class="tag-libreria">Librería</span></td>
+            <td>3</td>
+            <td>$1.800</td>
+            <td class="total-cell">$5.400</td>
+            <td><span class="pago-transferencia">Transferencia</span></td>
+          </tr>
+          <tr>
+            <td class="codigo-cell">#0032</td>
+            <td>28/06/2025</td>
+            <td>Taza Personalizada</td>
+            <td><span class="tag-regaleria">Regalería</span></td>
+            <td>2</td>
+            <td>$3.500</td>
+            <td class="total-cell">$7.000</td>
+            <td><span class="pago-cuenta">A cuenta</span></td>
+          </tr>
+          <tr class="fila-par">
+            <td class="codigo-cell">#0031</td>
+            <td>27/06/2025</td>
+            <td>Gaseosa 500ml</td>
+            <td><span class="tag-kiosco">Kiosco</span></td>
+            <td>10</td>
+            <td>$1.200</td>
+            <td class="total-cell">$12.000</td>
+            <td><span class="pago-efectivo">Efectivo</span></td>
+          </tr>
+          <tr>
+            <td class="codigo-cell">#0030</td>
+            <td>26/06/2025</td>
+            <td>Marcadores x12</td>
+            <td><span class="tag-libreria">Librería</span></td>
+            <td>4</td>
+            <td>$2.500</td>
+            <td class="total-cell">$10.000</td>
+            <td><span class="pago-transferencia">Transferencia</span></td>
+          </tr>
+          <tr class="fila-par">
+            <td class="codigo-cell">#0029</td>
+            <td>25/06/2025</td>
+            <td>Peluche Mediano</td>
+            <td><span class="tag-regaleria">Regalería</span></td>
+            <td>1</td>
+            <td>$6.800</td>
+            <td class="total-cell">$6.800</td>
+            <td><span class="pago-cuenta">A cuenta</span></td>
+          </tr>
+          <tr>
+            <td class="codigo-cell">#0028</td>
+            <td>24/06/2025</td>
+            <td>Papas Fritas 100g</td>
+            <td><span class="tag-kiosco">Kiosco</span></td>
+            <td>8</td>
+            <td>$950</td>
+            <td class="total-cell">$7.600</td>
+            <td><span class="pago-efectivo">Efectivo</span></td>
+          </tr>
+          <tr class="fila-par">
+            <td class="codigo-cell">#0027</td>
+            <td>23/06/2025</td>
+            <td>Marco de Fotos 10x15</td>
+            <td><span class="tag-regaleria">Regalería</span></td>
+            <td>2</td>
+            <td>$2.200</td>
+            <td class="total-cell">$4.400</td>
+            <td><span class="pago-transferencia">Transferencia</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ===== PAGOS A CUENTA ===== -->
+  <!-- Sección de deudas de clientes con lista ficticia -->
+  <section class="pagos-section">
+    <h2 class="section-title">Pagos a Cuenta</h2>
+    <p class="pagos-desc">Clientes con saldo pendiente de pago en el comercio.</p>
+
+    <!-- Lista con formato de tarjetas usando flexbox -->
+    <div class="pagos-grid">
+
+      <div class="pago-card">
+        <div class="pago-cliente">
+          <span class="pago-avatar"></span>
+          <div>
+            <strong>Martínez, Laura</strong>
+            <small>Cliente desde 2022</small>
+          </div>
+        </div>
+        <ul class="pago-detalle">
+          <li>30/06 – Taza Personalizada (2u) → <b>$7.000</b></li>
+          <li>15/06 – Marcadores x12 (1u) → <b>$2.500</b></li>
+        </ul>
+        <div class="pago-total-wrap">
+          <span>Saldo pendiente:</span>
+          <span class="pago-total">$9.500</span>
+        </div>
+        <button class="btn btn-cobrar">Registrar Pago</button>
+      </div>
+
+      <div class="pago-card">
+        <div class="pago-cliente">
+          <span class="pago-avatar"></span>
+          <div>
+            <strong>González, Roberto</strong>
+            <small>Cliente desde 2021</small>
+          </div>
+        </div>
+        <ul class="pago-detalle">
+          <li>25/06 – Peluche Mediano (1u) → <b>$6.800</b></li>
+        </ul>
+        <div class="pago-total-wrap">
+          <span>Saldo pendiente:</span>
+          <span class="pago-total">$6.800</span>
+        </div>
+        <button class="btn btn-cobrar">Registrar Pago</button>
+      </div>
+
+      <div class="pago-card">
+        <div class="pago-cliente">
+          <span class="pago-avatar"></span>
+          <div>
+            <strong>Pérez, Claudia</strong>
+            <small>Cliente desde 2023</small>
+          </div>
+        </div>
+        <ul class="pago-detalle">
+          <li>20/06 – Cuaderno A4 (5u) → <b>$9.000</b></li>
+          <li>10/06 – Lapiceras (10u) → <b>$4.000</b></li>
+        </ul>
+        <div class="pago-total-wrap">
+          <span>Saldo pendiente:</span>
+          <span class="pago-total">$13.000</span>
+        </div>
+        <button class="btn btn-cobrar">Registrar Pago</button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== PIE DE PÁGINA ===== -->
+  <footer class="site-footer">
+    <p>© 2025 El Rincón del Barrio &mdash; Sistema deGestión de Stock</p>
+    <p class="footer-sub">Trabajo Práctico N°3 – Laboratorio de Programación 6°G</p>
+  </footer>
+
+</body>
+</html>
